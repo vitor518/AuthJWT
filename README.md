@@ -1,4 +1,8 @@
-# 🎫 O que é JWT (JSON Web Token)?
+# AuthJWT — notas de estudo sobre JSON Web Token
+
+> **Estado:** repositório de estudo (out/2025). Não é uma aplicação: são as minhas anotações sobre JWT, escritas enquanto eu estudava autenticação para APIs REST.
+>
+> **Onde apliquei depois:** autenticação com Spring Security + JWT no StockPro (Java/Spring Boot) e SimpleJWT no EduMangue (Django/DRF). Este material é a base teórica por trás dessas implementações.
 
 ## Definição
 
@@ -252,7 +256,7 @@ const token = jwt.sign(
     username: 'joao',
     role: 'admin'
   },
-  'sua-chave-secreta-muito-segura',
+  process.env.JWT_SECRET // nunca hardcode o segredo,
   { 
     expiresIn: '1h',
     issuer: 'meuapp.com'
@@ -270,7 +274,7 @@ const jwt = require('jsonwebtoken');
 try {
   const decoded = jwt.verify(
     token, 
-    'sua-chave-secreta-muito-segura'
+    process.env.JWT_SECRET // nunca hardcode o segredo
   );
   console.log(decoded);
   // { userId: 123, username: 'joao', role: 'admin', iat: ..., exp: ... }
